@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meja Citra | UAS Pengolahan Citra Digital</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Meja Citra</h1>
+    <p>UAS Pengolahan Citra Digital. Reza Juansyahputra, 2517051052. Fitur pilihan: Morfologi Citra.</p>
+  </header>
+  <main>
+    <aside>
+      <label>Citra A (utama)<input type="file" id="fA" accept="image/png,image/jpeg"></label>
+      <label>Citra B (untuk aritmetika, logika, dan histogram matching)<input type="file" id="fB" accept="image/png,image/jpeg"></label>
+      <nav id="tabs"></nav>
+      <label>Operasi<select id="op"></select></label>
+      <div id="params"></div>
+      <label>Mode histogram
+        <select id="hmode">
+          <option value="gray">Grayscale</option>
+          <option value="rgb">RGB</option>
+          <option value="norm">Normalisasi</option>
+        </select>
+      </label>
+      <div class="row"><button id="reset">Reset</button><button id="dl">Unduh PNG</button></div>
+    </aside>
+    <section id="stage">
+      <figure><figcaption>Citra A</figcaption><canvas id="cA"></canvas></figure>
+      <figure><figcaption>Citra B</figcaption><canvas id="cB"></canvas></figure>
+      <figure class="wide"><figcaption>Hasil</figcaption><canvas id="cR"></canvas></figure>
+      <figure><figcaption>Histogram Citra A</figcaption><canvas id="hA" width="256" height="120"></canvas></figure>
+      <figure><figcaption>Histogram Hasil</figcaption><canvas id="hR" width="256" height="120"></canvas></figure>
+      <pre id="info">Unggah Citra A untuk mulai.</pre>
+    </section>
+  </main>
+  <script src="js/color.js"></script>
+  <script src="js/pixel.js"></script>
+  <script src="js/histogram.js"></script>
+  <script src="js/geometry.js"></script>
+  <script src="js/morphology.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
